@@ -74,4 +74,19 @@ vim.o.scrolloff = 10
 -- See `:help 'confirm'`
 vim.o.confirm = true
 
+-- Enable automatic comment/list continuation for markdown
+-- 'r' - continue comments on <Enter> in insert mode
+-- 'o' - continue comments when using 'o' or 'O' in normal mode
+vim.opt.formatoptions:append 'ro'
+
+-- Set comments option to recognize markdown list formats
+-- This helps with auto-continuing list items and checkboxes
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'markdown',
+  callback = function()
+    vim.opt_local.comments = 'b:*,b:-,b:+,b:1.'
+    vim.opt_local.formatoptions:append 'ro'
+  end,
+})
+
 -- vim: ts=2 sts=2 sw=2 et

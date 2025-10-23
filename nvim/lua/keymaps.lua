@@ -15,6 +15,20 @@ vim.keymap.set('n', '\\', '<cmd>Neotree toggle<CR>', { desc = 'Toggle Neo-tree' 
 vim.keymap.set('n', '{', 'M<C-u>M', { desc = 'Scroll up half screen, cursor stays middle' })
 vim.keymap.set('n', '}', 'M<C-d>M', { desc = 'Scroll down half screen, cursor stays middle' })
 
+-- Markdown checkbox toggle
+vim.keymap.set('n', '<leader>cx', function()
+  local line = vim.api.nvim_get_current_line()
+  local new_line
+  if line:match '%- %[ %]' then
+    new_line = line:gsub('- %[ %]', '- [x]', 1)
+  elseif line:match '%- %[x%]' then
+    new_line = line:gsub('- %[x%]', '- [ ]', 1)
+  else
+    return
+  end
+  vim.api.nvim_set_current_line(new_line)
+end, { desc = 'Toggle markdown [c]heckbo[x]' })
+
 -- Exit terminal mode in the builtin terminal with a shortcut that is a bit easier
 -- for people to discover. Otherwise, you normally need to press <C-\><C-n>, which
 -- is not what someone will guess without a bit more experience.
